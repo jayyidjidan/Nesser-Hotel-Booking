@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Neser Design System (neser-design-system.css)
+   Four-part architecture: Primitive Tokens, Semantic Tokens, Component Tokens,
+   and Reusable Component Styles.
+   ========================================================================== */
+
+:root {
+  /* A. Primitive Design Tokens */
+  --neser-font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --neser-font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --neser-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --neser-gray-50: #f8fafc;
+  --neser-gray-100: #f1f5f9;
+  --neser-gray-200: #e2e8f0;
+  --neser-gray-300: #cbd5e1;
+  --neser-gray-400: #94a3b8;
+  --neser-gray-500: #64748b;
+  --neser-gray-600: #475569;
+  --neser-gray-700: #334155;
+  --neser-gray-800: #1e293b;
+  --neser-gray-900: #0f172a;
+
+  --neser-indigo-600: #1e3a5f;
+  --neser-indigo-700: #162c49;
+  --neser-indigo-50: #eff4fa;
+
+  --neser-emerald-700: #15803d;
+  --neser-emerald-50: #f0fdf4;
+  --neser-amber-700: #b45309;
+  --neser-amber-50: #fffbeb;
+  --neser-crimson-700: #b91c1c;
+  --neser-crimson-50: #fef2f2;
+
+  --neser-radius-sm: 6px;
+  --neser-radius-md: 8px;
+  --neser-radius-lg: 12px;
+
+  --neser-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --neser-shadow-md: 0 8px 24px -8px rgba(15, 23, 42, 0.08);
+
+  --neser-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --neser-duration: 180ms;
+
+  /* B. Semantic Design Tokens */
+  --neser-bg-canvas: var(--neser-gray-50);
+  --neser-bg-surface: #ffffff;
+  --neser-bg-subtle: var(--neser-gray-100);
+  --neser-text-primary: var(--neser-gray-900);
+  --neser-text-secondary: var(--neser-gray-600);
+  --neser-text-muted: var(--neser-gray-500);
+  --neser-border-hairline: var(--neser-gray-200);
+  --neser-brand-primary: var(--neser-indigo-600);
+  --neser-brand-hover: var(--neser-indigo-700);
+  --neser-brand-tint: var(--neser-indigo-50);
+
+  /* C. Component Tokens */
+  --neser-control-height: 40px;
+  --neser-card-padding: 20px;
+  --neser-table-row-height: 44px;
+}
+
+/* D. Reusable Component Styles */
+.neser-shell {
+  min-height: 100vh;
+  background-color: var(--neser-bg-canvas);
+  color: var(--neser-text-primary);
+  font-family: var(--neser-font-body);
+}
+
+.neser-display {
+  font-family: var(--neser-font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.neser-mono {
+  font-family: var(--neser-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.neser-card {
+  background-color: var(--neser-bg-surface);
+  border: 1px solid var(--neser-border-hairline);
+  border-radius: var(--neser-radius-lg);
+}
+
+.neser-stat-card {
+  background-color: var(--neser-bg-surface);
+  border: 1px solid var(--neser-border-hairline);
+  border-radius: var(--neser-radius-md);
+  padding: var(--neser-card-padding);
+}
+
+.neser-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--neser-control-height);
+  padding: 0 18px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: var(--neser-radius-md);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color var(--neser-duration) var(--neser-ease),
+    color var(--neser-duration) var(--neser-ease),
+    border-color var(--neser-duration) var(--neser-ease),
+    transform var(--neser-duration) var(--neser-ease);
+  cursor: pointer;
+}
+
+.neser-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.neser-btn-primary {
+  background-color: var(--neser-brand-primary);
+  color: #ffffff;
+  border: 1px solid transparent;
+}
+
+.neser-btn-primary:hover:not(:disabled) {
+  background-color: var(--neser-brand-hover);
+}
+
+.neser-btn-secondary {
+  background-color: var(--neser-bg-surface);
+  color: var(--neser-text-primary);
+  border: 1px solid var(--neser-border-hairline);
+}
+
+.neser-btn-secondary:hover:not(:disabled) {
+  background-color: var(--neser-bg-subtle);
+}
+
+.neser-input,
+.neser-select {
+  height: var(--neser-control-height);
+  width: 100%;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  color: var(--neser-text-primary);
+  background-color: var(--neser-bg-surface);
+  border: 1px solid var(--neser-border-hairline);
+  border-radius: var(--neser-radius-md);
+  transition: border-color var(--neser-duration) var(--neser-ease);
+}
+
+.neser-input:focus,
+.neser-select:focus {
+  outline: none;
+  border-color: var(--neser-brand-primary);
+  box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
+}
+
+.neser-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.neser-table th {
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.75rem;
+  color: var(--neser-text-muted);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--neser-border-hairline);
+  white-space: nowrap;
+}
+
+.neser-table td {
+  height: var(--neser-table-row-height);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--neser-border-hairline);
+  vertical-align: middle;
+}
+
+.neser-table tbody tr:hover {
+  background-color: var(--neser-gray-50);
+}

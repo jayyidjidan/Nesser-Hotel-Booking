@@ -1,0 +1,6 @@
+{
+  "name": "Neser Hospitality",
+  "description": "Hotel Booking Management System with RESTful API, PostgreSQL persistence, availability search, simulated checkout, and administrator operations console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
