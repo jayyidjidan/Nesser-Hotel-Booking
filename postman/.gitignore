@@ -1,0 +1,4 @@
+# Do not commit local Postman environment exports (may contain credentials/tokens)
+Nesser.postman_environment*.json
+!Nesser.postman_environment.example.json
+*.local.json
