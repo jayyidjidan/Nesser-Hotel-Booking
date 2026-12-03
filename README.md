@@ -410,6 +410,9 @@ To import the suite, import the collection and Nesser.postman_environment.exampl
 
 The recorded Run 2 execution on **03 December 2026** produced:
 
+<img width="1920" height="1080" alt="Screenshot (843)" src="https://github.com/user-attachments/assets/904fcb73-b1f1-4886-91b8-088c05df2047" />
+
+
 | Metric | Result |
 |---|---:|
 | Requests executed | 146 |
